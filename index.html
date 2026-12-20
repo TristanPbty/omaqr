@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Omaqr</title>
+  <meta name="description" content="Omaqr — générateur de QR code, style Omarchy.">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wallpaper" aria-hidden="true"><img src="assets/bg.webp" alt="" class="wallpaper-img"><div class="wallpaper-overlay"></div></div>
+  <header class="topbar">
+    <div class="topbar-left"><img src="assets/omarchy.png" alt="Omarchy" class="logo-mark"><span class="site-name">omaqr</span></div>
+    <nav class="page-manager" aria-label="Pages">
+      <button class="ws active" data-page="home" data-index="1">1</button>
+      <button class="ws" data-page="desktop" data-index="2">2</button>
+    </nav>
+    <div class="topbar-right"><div class="theme-picker"><label class="theme-picker-label" for="theme-select" data-i18n="theme.label">thème</label><select id="theme-select" class="theme-select"><option value="tokyo-night">tokyo night</option></select></div></div>
+  </header>
+  <main class="desktop">
+    <section class="window" id="window">
+      <div class="window-bar"><div class="window-bar-left"><span class="window-dot"></span><span class="window-title"><span id="window-title-text">qr generator</span></span></div><div class="window-bar-right"><span class="window-meta" id="window-meta">1 / 2</span></div></div>
+      <div class="window-body"><article class="page active" id="page-home"><div class="link-page">
+        <p class="clock-label" data-i18n="hero.kicker">texte / url → qr</p>
+        <h1 class="hero-title" data-i18n-html="hero.title">Oma<span class="accent">qr</span>.</h1>
+        <p class="page-lead hero-lead" data-i18n="hero.lead">Génère un QR code à partir d’un texte ou d’un lien.</p>
+        <div class="field-row">
+          <div class="panel">
+            <div class="field"><label for="qr-text" data-i18n="label.text">Texte / URL</label><textarea class="input" id="qr-text" rows="5" style="min-height:140px">https://sites.arthurp.fr/omaclock/</textarea></div>
+            <div class="field"><label for="qr-size" data-i18n="label.size">Taille</label><select class="input" id="qr-size"><option value="200">200</option><option value="300" selected>300</option><option value="400">400</option></select></div>
+            <div class="btn-row"><button class="btn-primary" id="qr-gen" data-i18n="btn.gen">Générer</button><a class="btn-secondary" id="qr-dl" href="#" download="omaqr.png" data-i18n="btn.dl">Télécharger</a></div>
+          </div>
+          <div class="panel"><div class="panel-title" data-i18n="label.preview">Aperçu</div>
+            <div class="avatar-canvas-box" style="min-height:320px;background:#fff"><img id="qr-img" alt="QR code" width="300" height="300" style="max-width:100%;height:auto;image-rendering:pixelated"></div>
+            <p class="small muted" style="margin-top:10px" data-i18n="note">Le QR est généré via une API d’image publique (qrserver.com).</p>
+          </div>
+        </div>
+        <p class="disclaimer" data-i18n="disclaimer">Omaqr — ne mets pas de secrets sensibles dans un QR public.</p>
+      </div></article></div>
+    </section>
+    <section class="overview" id="overview" hidden>
+      <button class="overview-card" data-goto="home"><div class="overview-window"><div class="overview-bar"><span class="overview-dot"></span><span class="overview-title">qr generator</span></div><div class="overview-body"><p class="overview-heading">Oma<span class="accent">qr</span>.</p><p class="overview-text">Générateur QR.</p></div></div></button>
+      <div class="sites-dock"><p class="sites-dock-label">sites</p><div class="sites-grid">
+        <a class="site-card" href="../omapass/index.html"><div class="site-card-bar"><span class="overview-dot"></span><span class="overview-title">Omapass</span></div><div class="site-card-body"><p class="site-card-name">Omapass</p><p class="site-card-desc">Mots de passe</p></div></a>
+        <a class="site-card current" href="../omaqr/index.html"><div class="site-card-bar"><span class="overview-dot"></span><span class="overview-title">Omaqr</span></div><div class="site-card-body"><p class="site-card-name">Omaqr</p><p class="site-card-desc">QR code</p></div></a>
+      </div></div>
+    </section>
+  </main>
+  <script src="assets/themes.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
